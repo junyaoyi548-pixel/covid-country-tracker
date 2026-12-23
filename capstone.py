@@ -145,6 +145,8 @@ with st.sidebar:
         "Countries", list(data["population"].index.intersection(
             data["cases"]["cumulative"].columns).sort_values()),
         default=DEFAULT_COUNTRIES, max_selections=MAX_COUNTRIES,
+        # Enter adds only the highlighted country, not every match
+        select_all=False, filter_mode="contains",
         help=f"Type to search. Up to {MAX_COUNTRIES} countries.")
     measure = st.radio("Measure", ["cases", "deaths"], horizontal=True,
                        format_func={"cases": "Confirmed cases",
